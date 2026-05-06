@@ -1,0 +1,22 @@
+import Joi from "joi";
+
+class baseDto {
+  static schema = Joi.object({});
+
+  static validate(data) {
+    const { error, value } = this.schema.validate(data, {
+      abortEarly: false,
+      stripUnknown: true,
+    });
+
+    if (error) {
+      return {
+        error: error.details.map((d) => d.message),
+        value: null,
+      };
+    }
+    return { error: null, value };
+  }
+}
+
+export default baseDto;
